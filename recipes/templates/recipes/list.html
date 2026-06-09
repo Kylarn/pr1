@@ -1,0 +1,16 @@
+{% extends 'recipes/base.html' %}
+
+{% block title %}Our Recipes - Gourmet Recipes{% endblock %}
+
+{% block content %}
+<h1>Our Collection</h1>
+<div class="recipe-grid">
+    {% for recipe in recipes %}
+    <div class="recipe-card">
+        <h2>{{ recipe.title }}</h2>
+        <p>{{ recipe.description }}</p>
+        <a href="{% url 'recipe_detail' recipe.id %}" class="btn-small">View Details</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

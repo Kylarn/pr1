@@ -1,0 +1,28 @@
+{% extends 'recipes/base.html' %}
+
+{% block title %}{{ recipe.title }} - Gourmet Recipes{% endblock %}
+
+{% block content %}
+<article class="recipe-detail">
+    <h1>{{ recipe.title }}</h1>
+    <p class="description"><em>{{ recipe.description }}</em></p>
+    
+    <div class="recipe-meta">
+        <section>
+            <h3>Ingredients</h3>
+            <ul>
+                {% for ingredient in recipe.ingredients %}
+                <li>{{ ingredient }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        
+        <section>
+            <h3>Instructions</h3>
+            <p>{{ recipe.instructions }}</p>
+        </section>
+    </div>
+    
+    <a href="{% url 'recipe_list' %}" class="back-link">&larr; Back to List</a>
+</article>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'recipes/base.html' %}
+
+{% block title %}Home - Gourmet Recipes{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Welcome to Gourmet Recipes</h1>
+    <p>Discover delicious, easy-to-follow recipes for every occasion. From classic Italian pasta to spicy curries, we have something for everyone.</p>
+    <a href="{% url 'recipe_list' %}" class="btn">Browse Recipes</a>
+</section>
+{% endblock %}
